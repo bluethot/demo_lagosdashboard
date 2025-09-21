@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | eFarmerID Lagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --light-green: #d4edda;
+            --dark-green: #1e7e34;
+            --accent-yellow: #ffc107;
+            --lagos-blue: #0077c0;
+            --lagos-yellow: #f9a01b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--lagos-blue) 0%, var(--lagos-blue) 70%, var(--lagos-yellow) 70%, var(--lagos-yellow) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+         /* Navigation Logo Fix */
+        .navbar-brand {
+            padding: 0;
+        }
+        
+        .navbar-logo {
+            height: 80px; /* Reduced from 100px for better mobile experience */
+            width: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card {
+            border-left: 4px solid var(--lagos-blue);
+        }
+        
+        .alert-card {
+            border-left: 4px solid var(--accent-yellow);
+        }
+        
+        .quick-action-card {
+            background-color: rgba(0, 119, 192, 0.05);
+        }
+        
+        .progress-thin {
+            height: 6px;
+        }
+        
+        .crop-calendar {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .calendar-day.active {
+            background-color: var(--lagos-blue);
+            color: white;
+        }
+        
+        .calendar-day.event {
+            background-color: rgba(249, 160, 27, 0.2);
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--lagos-blue);
+        }
+        
+        .weather-card {
+            background: linear-gradient(135deg, var(--lagos-blue), #5c9edc);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .market-trend-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(0, 119, 192, 0.1);
+            color: var(--lagos-blue);
+            margin-right: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e9ecef;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--lagos-blue);
+            border: 2px solid white;
+        }
+        
+        .lagos-map {
+            height: 200px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400"><rect width="100%" height="100%" fill="%23e9ecef"/><path d="M200,100 Q400,50 600,150 Q700,200 600,250 Q500,300 400,250 Q300,200 200,250 Q100,300 200,100 Z" fill="%230077c0" fill-opacity="0.2" stroke="%230077c0" stroke-width="5"/><circle cx="400" cy="200" r="10" fill="%23dc3545"/><text x="400" y="190" text-anchor="middle" fill="%23333" font-weight="bold">Lagos</text></svg>');
+            background-size: cover;
+        }
+        
+        .lagos-lga-badge {
+            background-color: var(--lagos-yellow);
+            color: #333;
+        }
+        
+        .lagos-program-card {
+            border-left: 4px solid var(--lagos-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header .btn {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header mb-4">
+        <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <img src="Lagos.png" alt="eFarmerID Logo" class="navbar-logo">
+                eFarmerID Lagos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active " href="dashboard.html"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="myprofile.html"><i class="bi bi-person me-1"></i> Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="subsidies.html"><i class="bi bi-cash-stack me-1"></i> Subsidies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="marketplace.html"><i class="bi bi-shop me-1"></i> Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="loans.html"><i class="bi bi-cash-coin me-1"></i> Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="bg-light py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2"><i class="bi bi-house-door text-success me-2"></i>Dashboard</h1>
+                    <p class="mb-0 text-muted">Welcome back, Ibrahim Musa! Here's what's happening with your farm today.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-primary">
+                            <i class="bi bi-cloud-upload me-1"></i> Upload Farm Data
+                        </button>
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-question-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-8">
+                <!-- Stats Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Total Land</h6>
+                                        <h3 class="card-title mb-0">5.2 <small class="text-muted">ha</small></h3>
+                                    </div>
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-map text-primary fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 65%"></div>
+                                    </div>
+                                    <small class="text-muted">3.4ha verified</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Active Crops</h6>
+                                        <h3 class="card-title mb-0">3</h3>
+                                    </div>
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-egg-fill text-primary fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                    <small class="text-muted">Maize, Cassava, Soybean</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Subsidies</h6>
+                                        <h3 class="card-title mb-0">₦185K</h3>
+                                    </div>
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-cash-stack text-primary fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 45%"></div>
+                                    </div>
+                                    <small class="text-muted">3 approved programs</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Market Value</h6>
+                                        <h3 class="card-title mb-0">₦2.1M</h3>
+                                    </div>
+                                    <div class="bg-primary bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-graph-up text-primary fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%"></div>
+                                    </div>
+                                    <small class="text-muted">Next harvest</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lagos State Programs -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0"><i class="bi bi-award-fill text-primary me-2"></i>Lagos State Programs</h5>
+                            <a href="#" class="small">View All</a>
+                        </div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card lagos-program-card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge lagos-lga-badge me-2">Lagos</span>
+                                            <span class="badge bg-success">Open</span>
+                                        </div>
+                                        <h6 class="card-title">Lagos Agripreneurship Program</h6>
+                                        <p class="card-text small">Training and funding for young farmers in Lagos State</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">Deadline: Dec 15, 2023</small>
+                                            <button class="btn btn-sm btn-outline-primary">Apply</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card lagos-program-card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge lagos-lga-badge me-2">Lagos</span>
+                                            <span class="badge bg-success">Open</span>
+                                        </div>
+                                        <h6 class="card-title">Eko Urban Farming Initiative</h6>
+                                        <p class="card-text small">Support for urban farmers in Lagos metropolis</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">Deadline: Jan 20, 2024</small>
+                                            <button class="btn btn-sm btn-outline-primary">Apply</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alerts and Quick Actions -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-8">
+                        <div class="card dashboard-card alert-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0"><i class="bi bi-bell-fill text-warning me-2"></i>Alerts</h5>
+                                    <a href="#" class="small">View All</a>
+                                </div>
+                                
+                                <div class="list-group list-group-flush">
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-droplet-fill text-primary me-2"></i>
+                                                <span>Your maize farm needs irrigation in 2 days</span>
+                                            </div>
+                                            <small class="text-muted">Today</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-cash-coin text-success me-2"></i>
+                                                <span>Lagos State subsidy payment of ₦45,000 approved</span>
+                                            </div>
+                                            <small class="text-muted">Yesterday</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-shop text-info me-2"></i>
+                                                <span>New buyers interested in your cassava</span>
+                                            </div>
+                                            <small class="text-muted">2 days ago</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-cloud-sun text-warning me-2"></i>
+                                                <span>Rain forecast for Lagos tomorrow</span>
+                                            </div>
+                                            <small class="text-muted">3 days ago</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card dashboard-card quick-action-card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Quick Actions</h5>
+                                
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#addFarmModal">
+                                        <i class="bi bi-plus-circle me-2"></i> Add Farm Record
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#subsidyModal">
+                                        <i class="bi bi-cash-stack me-2"></i> Apply for Subsidy
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start"data-bs-toggle="modal" data-bs-target="#sellProductModal">
+                                        <i class="bi bi-shop me-2"></i> Sell Products
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#scheduleModal">
+                                        <i class="bi bi-calendar-check me-2"></i> Schedule Activity
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#extensionOfficerModal">
+                                        <i class="bi bi-file-earmark-text me-2"></i> Generate Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farm Activities -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0"><i class="bi bi-calendar-event text-primary me-2"></i>Farm Activities</h5>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary me-2">This Week</button>
+                                <button class="btn btn-sm btn-primary">Add Activity</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Activity</th>
+                                        <th>Farm</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Today, 15 Nov</td>
+                                        <td>Fertilizer Application</td>
+                                        <td>Maize Field A</td>
+                                        <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                        <td><button class="btn btn-sm btn-outline-primary">Mark Done</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tomorrow, 16 Nov</td>
+                                        <td>Irrigation</td>
+                                        <td>Cassava Plot</td>
+                                        <td><span class="badge bg-info">Scheduled</span></td>
+                                        <td><button class="btn btn-sm btn-outline-secondary">Reschedule</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>18 Nov</td>
+                                        <td>Pest Control</td>
+                                        <td>Soybean Field</td>
+                                        <td><span class="badge bg-info">Scheduled</span></td>
+                                        <td><button class="btn btn-sm btn-outline-secondary">Reschedule</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>20 Nov</td>
+                                        <td>Harvest Preparation</td>
+                                        <td>Maize Field B</td>
+                                        <td><span class="badge bg-info">Scheduled</span></td>
+                                        <td><button class="btn btn-sm btn-outline-secondary">Reschedule</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Market Trends -->
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-graph-up text-primary me-2"></i>Lagos Market Trends</h5>
+                        
+                        <ul class="nav nav-pills mb-3" id="market-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="maize-tab" data-bs-toggle="pill" data-bs-target="#maize" type="button">Maize</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="cassava-tab" data-bs-toggle="pill" data-bs-target="#cassava" type="button">Cassava</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="soybean-tab" data-bs-toggle="pill" data-bs-target="#soybean" type="button">Soybean</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="vegetables-tab" data-bs-toggle="pill" data-bs-target="#vegetables" type="button">Vegetables</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content" id="market-tabs-content">
+                            <div class="tab-pane fade show active" id="maize" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <img src="https://via.placeholder.com/600x300?text=Maize+Price+Trend+Chart" alt="Maize Price Trend" class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="market-trend-icon">
+                                                <i class="bi bi-arrow-up-right"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0">₦28,500</h5>
+                                                <small class="text-muted">Current price per bag</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="market-trend-icon">
+                                                <i class="bi bi-graph-up-arrow"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0">+12.5%</h5>
+                                                <small class="text-muted">Last 30 days</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <div class="market-trend-icon">
+                                                <i class="bi bi-geo-alt"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0">Agege Market</h5>
+                                                <small class="text-muted">Highest demand</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="cassava" role="tabpanel">
+                                <!-- Similar structure for cassava -->
+                            </div>
+                            <div class="tab-pane fade" id="soybean" role="tabpanel">
+                                <!-- Similar structure for soybean -->
+                            </div>
+                            <div class="tab-pane fade" id="vegetables" role="tabpanel">
+                                <!-- Similar structure for vegetables -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- Weather Widget -->
+                <div class="card dashboard-card weather-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0 text-white"><i class="bi bi-cloud-sun me-2"></i>Weather Forecast</h5>
+                            <span class="badge bg-white text-dark">Lagos, Nigeria</span>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <h1 class="display-4 mb-0">28°C</h1>
+                            <p class="mb-0">Partly Cloudy</p>
+                        </div>
+                        
+                        <div class="row text-center">
+                            <div class="col">
+                                <p class="mb-1">Today</p>
+                                <i class="bi bi-cloud-sun fs-4 mb-1"></i>
+                                <p class="mb-0">28°/22°</p>
+                            </div>
+                            <div class="col">
+                                <p class="mb-1">Tue</p>
+                                <i class="bi bi-cloud-rain fs-4 mb-1"></i>
+                                <p class="mb-0">26°/21°</p>
+                            </div>
+                            <div class="col">
+                                <p class="mb-1">Wed</p>
+                                <i class="bi bi-cloud-sun fs-4 mb-1"></i>
+                                <p class="mb-0">29°/22°</p>
+                            </div>
+                            <div class="col">
+                                <p class="mb-1">Thu</p>
+                                <i class="bi bi-sun fs-4 mb-1"></i>
+                                <p class="mb-0">31°/23°</p>
+                            </div>
+                            <div class="col">
+                                <p class="mb-1">Fri</p>
+                                <i class="bi bi-cloud-lightning-rain fs-4 mb-1"></i>
+                                <p class="mb-0">27°/21°</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lagos Map -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-map text-primary me-2"></i>My Farms in Lagos</h5>
+                        
+                        <div class="lagos-map mb-3"></div>
+                        
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Maize Field A</h6>
+                                        <small class="text-muted">Ikorodu, Lagos</small>
+                                    </div>
+                                    <span class="text-primary">2.1 ha</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Cassava Plot</h6>
+                                        <small class="text-muted">Epe, Lagos</small>
+                                    </div>
+                                    <span class="text-primary">1.5 ha</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Soybean Field</h6>
+                                        <small class="text-muted">Badagry, Lagos</small>
+                                    </div>
+                                    <span class="text-primary">1.6 ha</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Crop Calendar -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-calendar-date text-primary me-2"></i>Crop Calendar</h5>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0">November 2023</h6>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-chevron-left"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="crop-calendar bg-light p-2 mb-3">
+                            <div class="row row-cols-7 g-1 text-center small mb-2">
+                                <div class="col">Sun</div>
+                                <div class="col">Mon</div>
+                                <div class="col">Tue</div>
+                                <div class="col">Wed</div>
+                                <div class="col">Thu</div>
+                                <div class="col">Fri</div>
+                                <div class="col">Sat</div>
+                            </div>
+                            <div class="row row-cols-7 g-1">
+                                <div class="col calendar-day">29</div>
+                                <div class="col calendar-day">30</div>
+                                <div class="col calendar-day">31</div>
+                                <div class="col calendar-day">1</div>
+                                <div class="col calendar-day">2</div>
+                                <div class="col calendar-day">3</div>
+                                <div class="col calendar-day">4</div>
+                                <div class="col calendar-day">5</div>
+                                <div class="col calendar-day">6</div>
+                                <div class="col calendar-day">7</div>
+                                <div class="col calendar-day">8</div>
+                                <div class="col calendar-day">9</div>
+                                <div class="col calendar-day">10</div>
+                                <div class="col calendar-day">11</div>
+                                <div class="col calendar-day">12</div>
+                                <div class="col calendar-day event">13</div>
+                                <div class="col calendar-day">14</div>
+                                <div class="col calendar-day active">15</div>
+                                <div class="col calendar-day event">16</div>
+                                <div class="col calendar-day">17</div>
+                                <div class="col calendar-day event">18</div>
+                                <div class="col calendar-day">19</div>
+                                <div class="col calendar-day event">20</div>
+                                <div class="col calendar-day">21</div>
+                                <div class="col calendar-day">22</div>
+                                <div class="col calendar-day">23</div>
+                                <div class="col calendar-day">24</div>
+                                <div class="col calendar-day">25</div>
+                                <div class="col calendar-day">26</div>
+                                <div class="col calendar-day">27</div>
+                                <div class="col calendar-day">28</div>
+                                <div class="col calendar-day">29</div>
+                                <div class="col calendar-day">30</div>
+                                <div class="col calendar-day">1</div>
+                                <div class="col calendar-day">2</div>
+                            </div>
+                        </div>
+                        
+                        <div class="legend">
+                            <div class="d-flex align-items-center mb-1">
+                                <div class="calendar-day active me-2" style="width: 20px; height: 20px;"></div>
+                                <small>Today</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="calendar-day event me-2" style="width: 20px; height: 20px;"></div>
+                                <small>Scheduled Activity</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Subsidies Updates -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-cash-stack text-primary me-2"></i>Lagos Subsidies</h5>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h6 class="mb-1">Lagos Agripreneurship Program</h6>
+                                <p class="small text-muted mb-1">Application submitted</p>
+                                <span class="badge bg-info">Under Review</span>
+                            </div>
+                            <div class="timeline-item">
+                                <h6 class="mb-1">Eko Urban Farming Initiative</h6>
+                                <p class="small text-muted mb-1">Approval pending</p>
+                                <span class="badge bg-warning text-dark">In Progress</span>
+                            </div>
+                            <div class="timeline-item">
+                                <h6 class="mb-1">Lagos Input Subsidy</h6>
+                                <p class="small text-muted mb-1">Fertilizer delivery scheduled</p>
+                                <span class="badge bg-success">Completed</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100 mt-3">
+                            <i class="bi bi-cash-stack me-1"></i> View All Subsidies
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Marketplace Highlights -->
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-shop text-primary me-2"></i>Lagos Marketplace</h5>
+                        
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Premium Maize</h6>
+                                        <small class="text-muted">High demand in Agege</small>
+                                    </div>
+                                    <span class="text-primary">₦28,500/bag</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Cassava Tubers</h6>
+                                        <small class="text-muted">Epe market</small>
+                                    </div>
+                                    <span class="text-primary">₦15,000/bag</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Vegetables</h6>
+                                        <small class="text-muted">Alimosho demand</small>
+                                    </div>
+                                    <span class="text-primary">₦8,500/crate</span>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100 mt-3">
+                            <i class="bi bi-shop me-1"></i> Visit Marketplace
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5><i class="bi bi-tree-fill me-2 text-success"></i>eFarmerID Lagos</h5>
+                    <p class="small text-muted">Lagos State Digital Identity System for Farmers</p>
+                </div>
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-muted">Home</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Profile</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Subsidies</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Marketplace</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h6>Contact</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="bi bi-telephone me-2"></i>Lagos Agri-helpdesk: 0700AGRILAGOS</li>
+                        <li><i class="bi bi-envelope me-2"></i>agric@lagosstate.gov.ng</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Lagos State Ministry of Agriculture</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-whatsapp fs-5"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <img src="https://via.placeholder.com/120x40?text=Download+App" alt="Download App" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <p class="small text-muted mb-0">© 2023 Lagos State Ministry of Agriculture</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small text-muted mb-0">
+                        <a href="#" class="text-decoration-none text-muted">Privacy Policy</a> | 
+                        <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Sample data for market trends
+            console.log('Lagos Dashboard page loaded');
+            
+            // You can add more interactive functionality here
+            // For example, handling the calendar navigation buttons
+            document.querySelector('.btn-outline-secondary').addEventListener('click', function() {
+                // This would be replaced with actual calendar navigation logic
+                console.log('Calendar navigation clicked');
+            });
+        });
+
+        // Add JavaScript functionality for the quick actions
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get current location for farm record
+        document.getElementById('getLocationBtn').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    document.getElementById('farmCoordinates').value = 
+                        position.coords.latitude + ', ' + position.coords.longitude;
+                }, function(error) {
+                    alert('Error getting location: ' + error.message);
+                });
+            } else {
+                alert('Geolocation is not supported by your browser');
+            }
+        });
+        
+        // Set default date for schedule activity to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const formattedDate = tomorrow.toISOString().split('T')[0];
+        document.getElementById('activityDate').value = formattedDate;
+        
+        // Set default time to 9:00 AM
+        document.getElementById('activityTime').value = '09:00';
+        
+        // Calculate auction end date/time
+        document.getElementById('auctionDuration').addEventListener('change', function() {
+            const days = parseInt(this.value);
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + days);
+            
+            const options = { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            };
+            document.getElementById('auctionEnds').value = endDate.toLocaleDateString('en-US', options);
+        });
+        
+        // Initialize with default 3 days
+        document.getElementById('auctionDuration').dispatchEvent(new Event('change'));
+        
+        // Set default date for extension officer request to tomorrow
+        document.getElementById('requestDate').value = formattedDate;
+    });
+    </script>
+</body>
+</html>

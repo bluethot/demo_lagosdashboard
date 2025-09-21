@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | eFarmerID Lagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --light-green: #d4edda;
+            --dark-green: #1e7e34;
+            --accent-yellow: #ffc107;
+            --lagos-blue: #0077c0;
+            --lagos-yellow: #f9a01b;
+            --admin-purple: #6f42c1;
+            --admin-red: #dc3545;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--lagos-blue) 0%, var(--lagos-blue) 70%, var(--lagos-yellow) 70%, var(--lagos-yellow) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card {
+            border-left: 4px solid var(--lagos-blue);
+        }
+        
+        .admin-stat-card {
+            border-left: 4px solid var(--admin-purple);
+        }
+        
+        .alert-card {
+            border-left: 4px solid var(--accent-yellow);
+        }
+        
+        .quick-action-card {
+            background-color: rgba(0, 119, 192, 0.05);
+        }
+        
+        .progress-thin {
+            height: 6px;
+        }
+        
+        .crop-calendar {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .calendar-day.active {
+            background-color: var(--lagos-blue);
+            color: white;
+        }
+        
+        .calendar-day.event {
+            background-color: rgba(249, 160, 27, 0.2);
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--lagos-blue);
+        }
+        
+        .weather-card {
+            background: linear-gradient(135deg, var(--lagos-blue), #5c9edc);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .market-trend-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(0, 119, 192, 0.1);
+            color: var(--lagos-blue);
+            margin-right: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e9ecef;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--lagos-blue);
+            border: 2px solid white;
+        }
+        
+        .lagos-map {
+            height: 200px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400"><rect width="100%" height="100%" fill="%23e9ecef"/><path d="M200,100 Q400,50 600,150 Q700,200 600,250 Q500,300 400,250 Q300,200 200,250 Q100,300 200,100 Z" fill="%230077c0" fill-opacity="0.2" stroke="%230077c0" stroke-width="5"/><circle cx="400" cy="200" r="10" fill="%23dc3545"/><text x="400" y="190" text-anchor="middle" fill="%23333" font-weight="bold">Lagos</text></svg>');
+            background-size: cover;
+        }
+        
+        .lagos-lga-badge {
+            background-color: var(--lagos-yellow);
+            color: #333;
+        }
+        
+        .lagos-program-card {
+            border-left: 4px solid var(--lagos-blue);
+        }
+        
+        .admin-nav {
+            background-color: var(--admin-purple);
+        }
+        
+        .admin-badge {
+            background-color: var(--admin-purple);
+            color: white;
+        }
+        
+        .admin-table th {
+            background-color: rgba(111, 66, 193, 0.1);
+        }
+        
+        .admin-alert {
+            border-left: 4px solid var(--admin-red);
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header .btn {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header mb-4">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <i class="bi bi-tree-fill me-2"></i>eFarmerID
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Admin Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-farmers.html"><i class="bi bi-people me-1"></i> Farmers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-subsidies.html"><i class="bi bi-cash-stack me-1"></i> Subsidies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-marketplace.html"><i class="bi bi-shop me-1"></i> Marketplace</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-reports.html"><i class="bi bi-bar-chart me-1"></i> Reports</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Admin Navigation -->
+        <div class="container mt-2">
+            <div class="admin-nav rounded py-2 px-3">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <span class="text-white"><i class="bi bi-shield-check me-1"></i> Administrator Access: <strong>Agriculture Officer</strong></span>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-gear me-1"></i> Settings
+                            </button>
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-person-circle me-1"></i> My Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="bg-light py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2"><i class="bi bi-speedometer2 text-primary me-2"></i>Admin Dashboard</h1>
+                    <p class="mb-0 text-muted">Welcome back, Admin Officer! System overview and management controls.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-primary">
+                            <i class="bi bi-download me-1"></i> Export Reports
+                        </button>
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-question-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-8">
+                <!-- Admin Stats Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card admin-stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Total Farmers</h6>
+                                        <h3 class="card-title mb-0">2,458</h3>
+                                    </div>
+                                    <div class="bg-purple bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-people-fill text-purple fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 78%"></div>
+                                    </div>
+                                    <small class="text-muted">+124 this month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card admin-stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Pending Subsidies</h6>
+                                        <h3 class="card-title mb-0">187</h3>
+                                    </div>
+                                    <div class="bg-purple bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-cash-stack text-purple fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 45%"></div>
+                                    </div>
+                                    <small class="text-muted">Requires review</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card admin-stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Market Transactions</h6>
+                                        <h3 class="card-title mb-0">₦12.5M</h3>
+                                    </div>
+                                    <div class="bg-purple bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-currency-exchange text-purple fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 65%"></div>
+                                    </div>
+                                    <small class="text-muted">This month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card dashboard-card admin-stat-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">System Health</h6>
+                                        <h3 class="card-title mb-0">98%</h3>
+                                    </div>
+                                    <div class="bg-purple bg-opacity-10 p-2 rounded">
+                                        <i class="bi bi-heart-pulse text-purple fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 98%"></div>
+                                    </div>
+                                    <small class="text-muted">All systems operational</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pending Approvals -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0"><i class="bi bi-clock-history text-primary me-2"></i>Pending Approvals</h5>
+                            <a href="#" class="small">View All</a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Farmer</th>
+                                        <th>Request Type</th>
+                                        <th>Date Submitted</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ibrahim Musa</td>
+                                        <td>Subsidy Application</td>
+                                        <td>Nov 14, 2023</td>
+                                        <td><span class="badge bg-warning text-dark">Review</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-success me-1">Approve</button>
+                                            <button class="btn btn-sm btn-outline-danger">Reject</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Adeola Johnson</td>
+                                        <td>Land Verification</td>
+                                        <td>Nov 13, 2023</td>
+                                        <td><span class="badge bg-info">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-success me-1">Approve</button>
+                                            <button class="btn btn-sm btn-outline-danger">Reject</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Chinedu Okoro</td>
+                                        <td>Marketplace Listing</td>
+                                        <td>Nov 12, 2023</td>
+                                        <td><span class="badge bg-warning text-dark">Review</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-success me-1">Approve</button>
+                                            <button class="btn btn-sm btn-outline-danger">Reject</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Funke Adebayo</td>
+                                        <td>Loan Application</td>
+                                        <td>Nov 11, 2023</td>
+                                        <td><span class="badge bg-info">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-success me-1">Approve</button>
+                                            <button class="btn btn-sm btn-outline-danger">Reject</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- System Alerts -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-8">
+                        <div class="card dashboard-card admin-alert h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>System Alerts</h5>
+                                    <a href="#" class="small">View All</a>
+                                </div>
+                                
+                                <div class="list-group list-group-flush">
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-database text-danger me-2"></i>
+                                                <span>Database backup overdue - last backup 6 days ago</span>
+                                            </div>
+                                            <small class="text-muted">High Priority</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-shield-exclamation text-warning me-2"></i>
+                                                <span>Unusual login activity detected from new device</span>
+                                            </div>
+                                            <small class="text-muted">Medium Priority</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-cash-coin text-info me-2"></i>
+                                                <span>Subsidy budget utilization at 85% for Q4</span>
+                                            </div>
+                                            <small class="text-muted">Medium Priority</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <i class="bi bi-server text-success me-2"></i>
+                                                <span>System update available - Version 2.3.1</span>
+                                            </div>
+                                            <small class="text-muted">Low Priority</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card dashboard-card quick-action-card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Admin Actions</h5>
+                                
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#addFarmerModal">
+                                        <i class="bi bi-person-plus me-2"></i> Add Farmer
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#manageSubsidyModal">
+                                        <i class="bi bi-cash-stack me-2"></i> Manage Subsidies
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#systemSettingsModal">
+                                        <i class="bi bi-gear me-2"></i> System Settings
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#generateReportModal">
+                                        <i class="bi bi-file-earmark-bar-graph me-2"></i> Generate Report
+                                    </button>
+                                    <button class="btn btn-outline-primary text-start" data-bs-toggle="modal" data-bs-target="#broadcastModal">
+                                        <i class="bi bi-megaphone me-2"></i> Send Announcement
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0"><i class="bi bi-list-check text-primary me-2"></i>Recent Activities</h5>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary me-2">Export</button>
+                                <button class="btn btn-sm btn-primary">Filter</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Activity</th>
+                                        <th>Time</th>
+                                        <th>IP Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>admin@lagosagric.gov.ng</td>
+                                        <td>Approved subsidy application</td>
+                                        <td>Today, 10:23 AM</td>
+                                        <td>192.168.1.1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ibrahim.musa@efarmer.com</td>
+                                        <td>Updated farm details</td>
+                                        <td>Today, 9:45 AM</td>
+                                        <td>105.112.89.76</td>
+                                    </tr>
+                                    <tr>
+                                        <td>adeola.johnson@efarmer.com</td>
+                                        <td>Submitted land verification</td>
+                                        <td>Today, 9:12 AM</td>
+                                        <td>197.210.76.54</td>
+                                    </tr>
+                                    <tr>
+                                        <td>system@efarmer.com</td>
+                                        <td>Nightly backup completed</td>
+                                        <td>Yesterday, 2:30 AM</td>
+                                        <td>127.0.0.1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>admin@lagosagric.gov.ng</td>
+                                        <td>Modified subsidy program</td>
+                                        <td>Nov 14, 4:15 PM</td>
+                                        <td>192.168.1.1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Regional Distribution -->
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-map text-primary me-2"></i>Farmer Distribution by LGA</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-7">
+                                <img src="https://via.placeholder.com/500x300?text=Lagos+LGA+Distribution+Chart" alt="LGA Distribution" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-5">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="market-trend-icon">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Ikorodu</h5>
+                                        <small class="text-muted">425 farmers (17.3%)</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="market-trend-icon">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Badagry</h5>
+                                        <small class="text-muted">387 farmers (15.7%)</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="market-trend-icon">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Epe</h5>
+                                        <small class="text-muted">356 farmers (14.5%)</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="market-trend-icon">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Alimosho</h5>
+                                        <small class="text-muted">312 farmers (12.7%)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- System Status -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-heart-pulse text-primary me-2"></i>System Status</h5>
+                        
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Application Server</h6>
+                                        <small class="text-muted">api.efarmer.lagos.gov.ng</small>
+                                    </div>
+                                    <span class="badge bg-success">Online</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Database</h6>
+                                        <small class="text-muted">MySQL 8.0 Cluster</small>
+                                    </div>
+                                    <span class="badge bg-success">Online</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Payment Gateway</h6>
+                                        <small class="text-muted">Flutterwave Integration</small>
+                                    </div>
+                                    <span class="badge bg-success">Online</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">SMS Service</h6>
+                                        <small class="text-muted">Twilio Integration</small>
+                                    </div>
+                                    <span class="badge bg-warning text-dark">Degraded</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0">Backup System</h6>
+                                        <small class="text-muted">Nightly AWS Backup</small>
+                                    </div>
+                                    <span class="badge bg-danger">Error</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100 mt-3">
+                            <i class="bi bi-arrow-repeat me-1"></i> Refresh Status
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Admin Tasks -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-list-check text-primary me-2"></i>Admin Tasks</h5>
+                        
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="task1">
+                                        <label class="form-check-label" for="task1">
+                                            Review pending subsidies
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-danger">High</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="task2" checked>
+                                        <label class="form-check-label" for="task2" style="text-decoration: line-through;">
+                                            Weekly report generation
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success">Done</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="task3">
+                                        <label class="form-check-label" for="task3">
+                                            Verify new farmer registrations
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-warning text-dark">Medium</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="task4">
+                                        <label class="form-check-label" for="task4">
+                                            Update market price data
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-info">Low</span>
+                                </div>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action border-0 px-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="task5">
+                                        <label class="form-check-label" for="task5">
+                                            Schedule system maintenance
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-info">Low</span>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary w-100 mt-3">
+                            <i class="bi bi-plus-circle me-1"></i> Add New Task
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- User Statistics -->
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-bar-chart text-primary me-2"></i>User Statistics</h5>
+                        
+                        <div class="mb-3">
+                            <h6>Registrations This Month</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 65%">124 Farmers</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6>Active Users Today</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 42%">842 Users</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6>Mobile vs Desktop</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 78%">78% Mobile</div>
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 22%">22% Desktop</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6>Submission Completion Rate</h6>
+                            <div class="progress mb-2" style="height: 20px;">
+                                <div class="progress-bar bg-purple" role="progressbar" style="width: 88%">88% Complete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Admin Links -->
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3"><i class="bi bi-link-45deg text-primary me-2"></i>Quick Admin Links</h5>
+                        
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-person-plus me-1"></i> Add User
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-cash-coin me-1"></i> Subsidy Reports
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-database me-1"></i> Database Manager
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-file-earmark-text me-1"></i> Audit Logs
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-gear me-1"></i> System Config
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="bi bi-shield-check me-1"></i> Security
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5><i class="bi bi-tree-fill me-2 text-success"></i>eFarmerID Lagos</h5>
+                    <p class="small text-muted">Lagos State Digital Identity System for Farmers</p>
+                </div>
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-muted">Dashboard</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Farmers</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Subsidies</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Reports</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h6>Admin Support</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="bi bi-telephone me-2"></i>Admin Helpdesk: 0700ADMINLAGOS</li>
+                        <li><i class="bi bi-envelope me-2"></i>admin@lagosagric.gov.ng</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Lagos State Ministry of Agriculture</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>System Info</h6>
+                    <div class="small text-muted">
+                        <div>Version: 2.3.0</div>
+                        <div>Last Updated: Nov 10, 2023</div>
+                        <div>Server: Lagos Data Center</div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="badge bg-success">System Operational</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <p class="small text-muted mb-0">© 2023 Lagos State Ministry of Agriculture</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small text-muted mb-0">
+                        <a href="#" class="text-decoration-none text-muted">Privacy Policy</a> | 
+                        <a href="#" class="text-decoration-none text-muted">Terms of Service</a> |
+                        <a href="#" class="text-decoration-none text-muted">Admin Guide</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Admin dashboard specific functionality
+            console.log('Admin Dashboard loaded');
+            
+            // Sample function to refresh system status
+            document.querySelector('.btn-outline-primary').addEventListener('click', function() {
+                alert('Refreshing system status...');
+                // In a real application, this would make an API call to check system status
+            });
+            
+            // Task completion functionality
+            const checkboxes = document.querySelectorAll('.form-check-input');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const label = this.nextElementSibling;
+                    if (this.checked) {
+                        label.style.textDecoration = 'line-through';
+                        this.parentElement.parentElement.querySelector('.badge').textContent = 'Done';
+                        this.parentElement.parentElement.querySelector('.badge').className = 'badge bg-success';
+                    } else {
+                        label.style.textDecoration = 'none';
+                        // In a real app, we would restore the original priority badge
+                        this.parentElement.parentElement.querySelector('.badge').textContent = 'Medium';
+                        this.parentElement.parentElement.querySelector('.badge').className = 'badge bg-warning text-dark';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

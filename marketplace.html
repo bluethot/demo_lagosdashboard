@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lagos Agricultural Marketplace | eFarmerID Nigeria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --light-green: #d4edda;
+            --dark-green: #1e7e34;
+            --accent-yellow: #ffc107;
+            --lagos-blue: #0072BC;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+         /* Navigation Logo Fix */
+        .navbar-brand {
+            padding: 0;
+        }
+        
+        .navbar-logo {
+            height: 80px; /* Reduced from 100px for better mobile experience */
+            width: auto;
+            transition: all 0.3s ease;
+        }
+        .lagos-header {
+            background: linear-gradient(to right, var(--lagos-blue), var(--primary-green));
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .lagos-badge {
+            background-color: var(--lagos-blue);
+            color: white;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .product-img-container {
+            height: 180px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .product-img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .verified-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--primary-green);
+            margin-right: 10px;
+        }
+        
+        .bid-history {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .bid-item {
+            border-left: 3px solid var(--primary-green);
+            padding-left: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .auction-timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .featured-product {
+            border: 2px solid var(--primary-green);
+        }
+        
+        .seller-rating i {
+            color: var(--accent-yellow);
+        }
+        
+        .location-badge {
+            background-color: rgba(0, 123, 255, 0.1);
+            color: #007bff;
+        }
+        
+        .lagos-map-container {
+            height: 200px;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .lagos-local-section {
+            background-color: rgba(0, 114, 188, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .lagos-pickup-point {
+            border-left: 3px solid var(--lagos-blue);
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Lagos Header Banner -->
+    <div class="lagos-header text-center">
+        <div class="container">
+            <i class="bi bi-geo-alt-fill me-1"></i> Welcome to Lagos Agricultural Marketplace - Special delivery options available across Lagos State
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="Lagos.png" alt="eFarmerID Logo" class="navbar-logo">
+                eFarmerID Lagos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="myprofile.html"><i class="bi bi-person me-1"></i> Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="subsidies.html"><i class="bi bi-cash-stack me-1"></i> Subsidies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="marketplace.html"><i class="bi bi-shop me-1"></i> Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="loans.html"><i class="bi bi-cash-coin me-1"></i> Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-light py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2"><i class="bi bi-shop text-success me-2"></i>Lagos Agricultural Marketplace</h1>
+                    <p class="mb-0">Connect with local farmers and buyers across Lagos State</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="marketplace.html">Marketplace</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Lagos</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-4 text-md-end">
+                  <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#sellProductModal">
+                        <i class="bi bi-plus-circle me-1"></i> Sell Product
+                    </button>
+                    <button class="btn btn-outline-success">
+                        <i class="bi bi-bell-fill me-1"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <!-- Lagos Local Marketplace Section -->
+                <div class="card shadow-sm mb-4 lagos-local-section">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h4 class="mb-2"><i class="bi bi-geo-alt-fill me-2" style="color: var(--lagos-blue);"></i>Lagos Local Marketplace</h4>
+                                <p class="mb-0">Discover fresh produce and products available for pickup or delivery across Lagos</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#lagosMap">
+                                    <i class="bi bi-map me-1"></i> View Map
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="collapse mt-3" id="lagosMap">
+                            <div class="lagos-map-container d-flex align-items-center justify-content-center">
+                                <div class="text-center">
+                                    <i class="bi bi-map" style="font-size: 2rem;"></i>
+                                    <p>Interactive map of Lagos showing product locations</p>
+                                    <button class="btn btn-sm btn-primary">Enable Location</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="lagos-pickup-point">
+                                    <h6><i class="bi bi-shop me-2"></i>Agege Pickup Point</h6>
+                                    <p class="small mb-1">12 Agric Road, Agege</p>
+                                    <p class="small text-muted mb-0">Open: Mon-Sat, 8am-6pm</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="lagos-pickup-point">
+                                    <h6><i class="bi bi-shop me-2"></i>Ikorodu Farmers Market</h6>
+                                    <p class="small mb-1">34 Itaoluwo Road, Ikorodu</p>
+                                    <p class="small text-muted mb-0">Open: Daily, 7am-8pm</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="lagos-pickup-point">
+                                    <h6><i class="bi bi-shop me-2"></i>Epe Fresh Produce Hub</h6>
+                                    <p class="small mb-1">Lagos-Epe Expressway</p>
+                                    <p class="small text-muted mb-0">Open: 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search and Filter Section -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="input-group mb-3 mb-md-0">
+                                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" placeholder="Search Lagos products...">
+                                    <button class="btn btn-success">Search</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select">
+                                    <option selected>Sort by: Default</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                    <option>Distance: Nearest First</option>
+                                    <option>Newest First</option>
+                                    <option>Most Popular</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button class="btn btn-outline-secondary filter-btn active" data-filter="all">
+                                <i class="bi bi-grid-fill me-1"></i> All Products
+                            </button>
+                            <button class="btn btn-outline-secondary filter-btn" data-filter="crops">
+                                <i class="bi bi-egg-fill me-1"></i> Crops
+                            </button>
+                            <button class="btn btn-outline-secondary filter-btn" data-filter="livestock">
+                                <i class="bi bi-egg-fill me-1"></i> Livestock
+                            </button>
+                            <button class="btn btn-outline-secondary filter-btn" data-filter="equipment">
+                                <i class="bi bi-tools me-1"></i> Equipment
+                            </button>
+                            <button class="btn btn-outline-secondary filter-btn" data-filter="inputs">
+                                <i class="bi bi-droplet me-1"></i> Farm Inputs
+                            </button>
+                            <button class="btn btn-outline-secondary filter-btn" data-filter="auction">
+                                <i class="bi bi-hammer me-1"></i> Auctions
+                            </button>
+                            <button class="btn btn-outline-primary" data-filter="lagos">
+                                <i class="bi bi-geo-alt me-1"></i> Lagos Only
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Featured Lagos Products -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4><i class="bi bi-star-fill text-warning me-2"></i>Featured Lagos Products</h4>
+                        <a href="#" class="btn btn-sm btn-outline-success">View All</a>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <!-- Featured Product 1 -->
+                        <div class="col-md-4">
+                            <div class="card product-card featured-product h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Fresh+Vegetables" alt="Fresh Vegetables" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Fresh Vegetables Box</h5>
+                                        <span class="badge bg-success">Featured</span>
+                                    </div>
+                                    <p class="card-text text-muted small">Assorted fresh vegetables from Epe farms</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <span class="text-success fw-bold">₦15,000</span>
+                                            <span class="text-muted small d-block">per box</span>
+                                        </div>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Epe, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-half"></i>
+                                            <span class="ms-1">(24)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Same-day Delivery</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#viewDetailsModal">
+                                    <button class="btn btn-sm btn-success w-100">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Product 2 -->
+                        <div class="col-md-4">
+                            <div class="card product-card featured-product h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <span class="badge bg-danger verified-badge" style="right: 80px;">Auction</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Fishing+Equipment" alt="Fishing Equipment" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Fishing Equipment Set</h5>
+                                        <div class="auction-timer" data-end="2023-12-15T14:00:00">
+                                            <i class="bi bi-clock me-1"></i><span class="countdown">2d 4h 32m</span>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted small">Complete fishing set for commercial fishing</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <span class="text-success fw-bold">₦120,000</span>
+                                            <span class="text-muted small d-block">Current bid</span>
+                                        </div>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Badagry, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="bid-history mb-2">
+                                        <div class="bid-item">
+                                            <div class="d-flex justify-content-between">
+                                                <strong>Fisherman123</strong>
+                                                <span>₦120,000</span>
+                                            </div>
+                                            <small class="text-muted">Today, 10:45 AM</small>
+                                        </div>
+                                        <div class="bid-item">
+                                            <div class="d-flex justify-content-between">
+                                                <strong>LagFisherCo</strong>
+                                                <span>₦110,000</span>
+                                            </div>
+                                            <small class="text-muted">Today, 09:30 AM</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#placeBidModal">
+                                    <button class="btn btn-sm btn-success w-100">Place Bid</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Product 3 -->
+                        <div class="col-md-4">
+                            <div class="card product-card featured-product h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Poultry" alt="Poultry" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Organic Chicken (Live)</h5>
+                                        <span class="badge bg-success">Featured</span>
+                                    </div>
+                                    <p class="card-text text-muted small">Free-range organic chickens from Ikorodu farms</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <span class="text-success fw-bold">₦8,500</span>
+                                            <span class="text-muted small d-block">per chicken</span>
+                                        </div>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Ikorodu, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <span class="ms-1">(56)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Halal Certified</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#viewDetailsModal">
+                                    <button class="btn btn-sm btn-success w-100">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- All Products -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4><i class="bi bi-grid-fill text-success me-2"></i>All Lagos Products</h4>
+                        <div class="d-flex gap-2">
+                            <span class="small text-muted">428 products available in Lagos</span>
+                            <a href="#" class="btn btn-sm btn-outline-success">Advanced Search</a>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-3" id="products-container">
+                        <!-- Product 1 -->
+                        <div class="col-md-4 col-6 product-card" data-category="crops" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Cassava" alt="Cassava" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Lagos Cassava (50kg)</h5>
+                                    <p class="card-text text-muted small">Fresh cassava from Epe farms</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-success fw-bold">₦12,000</span>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Epe, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star"></i>
+                                            <span class="ms-1">(18)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Same-day Delivery</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0">
+                                    <button class="btn btn-sm btn-success w-100">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="col-md-4 col-6 product-card" data-category="livestock" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Goat" alt="Goat" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Local Goats (Lagos breed)</h5>
+                                    <p class="card-text text-muted small">Healthy West African Dwarf goats</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-success fw-bold">₦40,000</span>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Ikorodu, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-half"></i>
+                                            <i class="bi bi-star"></i>
+                                            <span class="ms-1">(7)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Verified</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#contactSellerModal">
+                                    <button class="btn btn-sm btn-success w-100">Contact Seller</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 3 -->
+                        <div class="col-md-4 col-6 product-card" data-category="equipment" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Greenhouse" alt="Greenhouse" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Greenhouse Kit (Small)</h5>
+                                    <p class="card-text text-muted small">Complete greenhouse setup for urban farming</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-success fw-bold">₦285,000</span>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Victoria Island</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <span class="ms-1">(42)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Installation Included</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#addToCartModal">
+                                    <button class="btn btn-sm btn-success w-100">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 4 -->
+                        <div class="col-md-4 col-6 product-card" data-category="inputs" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <span class="badge bg-danger verified-badge" style="right: 80px;">Auction</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Seeds" alt="Seeds" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Vegetable Seeds (Assorted)</h5>
+                                        <div class="auction-timer" data-end="2023-12-10T18:00:00">
+                                            <i class="bi bi-clock me-1"></i><span class="countdown">1d 8h 15m</span>
+                                        </div>
+                                    </div>
+                                    <p class="card-text text-muted small">High yield variety, 95% germination rate</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <span class="text-success fw-bold">₦18,500</span>
+                                            <span class="text-muted small d-block">Current bid</span>
+                                        </div>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Ikeja, Lagos</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0">
+                                    <button class="btn btn-sm btn-success w-100">Place Bid</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 5 -->
+                        <div class="col-md-4 col-6 product-card" data-category="livestock" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Fish" alt="Fish" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Fresh Catfish (Size 3)</h5>
+                                    <p class="card-text text-muted small">Freshly harvested from Badagry fish farms</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-success fw-bold">₦1,200</span>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Badagry, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-half"></i>
+                                            <span class="ms-1">(31)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">Live Delivery</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" >
+                                    <button class="btn btn-sm btn-success w-100">Contact Seller</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 6 -->
+                        <div class="col-md-4 col-6 product-card" data-category="crops" data-location="lagos">
+                            <div class="card h-100">
+                                <span class="badge lagos-badge verified-badge">Lagos</span>
+                                <div class="product-img-container">
+                                    <img src="https://via.placeholder.com/300x200?text=Plantain" alt="Plantain" class="product-img">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Ripe Plantain (Bunch)</h5>
+                                    <p class="card-text text-muted small">Freshly harvested ripe plantains</p>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-success fw-bold">₦3,500</span>
+                                        <span class="badge location-badge"><i class="bi bi-geo-alt me-1"></i>Alimosho, Lagos</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="seller-rating small">
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star-fill"></i>
+                                            <i class="bi bi-star"></i>
+                                            <i class="bi bi-star"></i>
+                                            <span class="ms-1">(5)</span>
+                                        </div>
+                                        <span class="badge bg-success bg-opacity-10 text-success small">New Seller</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0" data-bs-toggle="modal" data-bs-target="#addToCartModal">
+                                    <button class="btn btn-sm btn-success w-100">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Products pagination" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <!-- Lagos Delivery Information -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-truck text-success me-2"></i>Lagos Delivery
+                        </h5>
+                        
+                        <div class="alert alert-info small">
+                            <i class="bi bi-info-circle me-1"></i> Free delivery for orders above ₦50,000 within Lagos
+                        </div>
+                        
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                <div>
+                                    <h6 class="mb-0">Mainland Areas</h6>
+                                    <small class="text-muted">₦2,500 delivery fee</small>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                <div>
+                                    <h6 class="mb-0">Island Areas</h6>
+                                    <small class="text-muted">₦3,500 delivery fee</small>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                <div>
+                                    <h6 class="mb-0">Outer Areas</h6>
+                                    <small class="text-muted">₦4,500 delivery fee</small>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#deliveryModal">
+                                Check Delivery Availability
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Categories Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-list-ul text-success me-2"></i>Lagos Categories
+                        </h5>
+                        
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <div class="category-icon">
+                                    <i class="bi bi-egg-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Lagos Crops</h6>
+                                    <small class="text-muted">Cassava, vegetables, plantain</small>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success ms-auto">128</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <div class="category-icon">
+                                    <i class="bi bi-egg-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Lagos Livestock</h6>
+                                    <small class="text-muted">Fish, poultry, goats</small>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success ms-auto">95</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <div class="category-icon">
+                                    <i class="bi bi-tools"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Urban Farming</h6>
+                                    <small class="text-muted">Tools for city farming</small>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success ms-auto">78</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center">
+                                <div class="category-icon">
+                                    <i class="bi bi-droplet"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Aquaculture</h6>
+                                    <small class="text-muted">Fish farming supplies</small>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success ms-auto">42</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Price Range Filter -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-tags text-success me-2"></i>Price Range
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <label for="customRange1" class="form-label">Max Price: ₦<span id="priceValue">500,000</span></label>
+                            <input type="range" class="form-range" min="1000" max="10000000" step="1000" id="customRange1" value="500000">
+                        </div>
+                        
+                        <div class="row g-2">
+                            <div class="col">
+                                <input type="number" class="form-control" placeholder="Min" value="1000">
+                            </div>
+                            <div class="col">
+                                <input type="number" class="form-control" placeholder="Max" value="500000">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-success w-100 mt-3">Apply Filter</button>
+                    </div>
+                </div>
+                
+                <!-- Lagos Local Government Filter -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-geo-alt text-success me-2"></i>Lagos LGAs
+                        </h5>
+                        
+                        <select class="form-select mb-3">
+                            <option selected>All Lagos Areas</option>
+                            <option>Agege</option>
+                            <option>Alimosho</option>
+                            <option>Apapa</option>
+                            <option>Amuwo-Odofin</option>
+                            <option>Badagry</option>
+                            <option>Epe</option>
+                            <option>Eti-Osa</option>
+                            <option>Ibeju-Lekki</option>
+                            <option>Ifako-Ijaiye</option>
+                            <option>Ikeja</option>
+                            <option>Ikorodu</option>
+                            <option>Kosofe</option>
+                            <option>Lagos Island</option>
+                            <option>Lagos Mainland</option>
+                            <option>Mushin</option>
+                            <option>Ojo</option>
+                            <option>Oshodi-Isolo</option>
+                            <option>Shomolu</option>
+                            <option>Surulere</option>
+                        </select>
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="nearbyCheck" checked>
+                            <label class="form-check-label" for="nearbyCheck">
+                                Show only nearby products
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Preview -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-cart3 text-success me-2"></i>Your Cart
+                            <span class="badge bg-success rounded-pill ms-1">3</span>
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Maize (2 bags)</span>
+                                <span>₦56,000</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Fertilizer (1 bag)</span>
+                                <span>₦12,500</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Cassava Stems</span>
+                                <span>₦3,500</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total</span>
+                                <span>₦72,000</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-success w-100" >
+                            <i class="bi bi-arrow-right me-1"></i> Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Modal for Lagos -->
+    <div class="modal fade" id="deliveryModal" tabindex="-1" aria-labelledby="deliveryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="deliveryModalLabel">Lagos Delivery Check</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Check if we deliver to your area in Lagos:</p>
+                    
+                    <div class="mb-3">
+                        <label for="deliveryLGA" class="form-label">Select LGA</label>
+                        <select class="form-select" id="deliveryLGA">
+                            <option selected>Select your Local Government Area</option>
+                            <option>Agege</option>
+                            <option>Alimosho</option>
+                            <option>Apapa</option>
+                            <option>Amuwo-Odofin</option>
+                            <option>Badagry</option>
+                            <option>Epe</option>
+                            <option>Eti-Osa</option>
+                            <option>Ibeju-Lekki</option>
+                            <option>Ifako-Ijaiye</option>
+                            <option>Ikeja</option>
+                            <option>Ikorodu</option>
+                            <option>Kosofe</option>
+                            <option>Lagos Island</option>
+                            <option>Lagos Mainland</option>
+                            <option>Mushin</option>
+                            <option>Ojo</option>
+                            <option>Oshodi-Isolo</option>
+                            <option>Shomolu</option>
+                            <option>Surulere</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="deliveryAddress" class="form-label">Full Address</label>
+                        <textarea class="form-control" id="deliveryAddress" rows="2" placeholder="Enter your full address"></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-1"></i> Delivery typically takes 1-2 business days within Lagos
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success">Check Availability</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5><i class="bi bi-tree-fill me-2 text-success"></i>eFarmerID</h5>
+                    <p class="small text-muted">Nigeria's Digital Identity System for Farmers</p>
+                </div>
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-muted">Home</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Programs</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Marketplace</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h6>Lagos Office</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="bi bi-telephone me-2"></i>+234 700 555 5555</li>
+                        <li><i class="bi bi-envelope me-2"></i>lagos@efarmerid.ng</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Agric Bldg, Ikeja, Lagos</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-whatsapp fs-5"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <img src="https://via.placeholder.com/120x40?text=Download+App" alt="Download App" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <p class="small text-muted mb-0">© 2023 Federal Ministry of Agriculture and Rural Development</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small text-muted mb-0">
+                        <a href="#" class="text-decoration-none text-muted">Privacy Policy</a> | 
+                        <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    productCards.forEach(card => {
+                        if (filter === 'all') {
+                            card.style.display = 'block';
+                        } else if (filter === 'lagos') {
+                            if (card.getAttribute('data-location') === 'lagos') {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        } else {
+                            if (card.getAttribute('data-category') === filter) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Price range slider
+            const priceSlider = document.getElementById('customRange1');
+            const priceValue = document.getElementById('priceValue');
+            
+            priceSlider.addEventListener('input', function() {
+                const value = parseInt(this.value).toLocaleString();
+                priceValue.textContent = value;
+            });
+            
+            // Auction countdown timers
+            function updateCountdowns() {
+                const countdownElements = document.querySelectorAll('.auction-timer');
+                
+                countdownElements.forEach(element => {
+                    const endTime = new Date(element.getAttribute('data-end')).getTime();
+                    const now = new Date().getTime();
+                    const distance = endTime - now;
+                    
+                    if (distance < 0) {
+                        element.innerHTML = '<i class="bi bi-clock me-1"></i>Ended';
+                        return;
+                    }
+                    
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    
+                    element.querySelector('.countdown').textContent = `${days}d ${hours}h ${minutes}m`;
+                });
+            }
+            
+            // Update countdowns every minute
+            updateCountdowns();
+            setInterval(updateCountdowns, 60000);
+            
+            // Lagos LGAs filter
+            const lgaFilter = document.querySelector('select.form-select');
+            if (lgaFilter) {
+                lgaFilter.addEventListener('change', function() {
+                    const selectedLGA = this.value;
+                    if (selectedLGA === 'All Lagos Areas') {
+                        productCards.forEach(card => {
+                            if (card.getAttribute('data-location') === 'lagos') {
+                                card.style.display = 'block';
+                            }
+                        });
+                    } else {
+                        // In a real app, this would filter by specific LGA
+                        alert(`Filtering by ${selectedLGA} would be implemented here`);
+                    }
+                });
+            }
+            
+            console.log('Lagos Marketplace page loaded');
+        });
+    </script>
+</body>
+</html>

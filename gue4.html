@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Management | eFarmerID Lagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --light-green: #d4edda;
+            --dark-green: #1e7e34;
+            --accent-yellow: #ffc107;
+            --lagos-blue: #0077c0;
+            --lagos-yellow: #f9a01b;
+            --admin-purple: #6f42c1;
+            --admin-red: #dc3545;
+            --marketplace-teal: #20c997;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--lagos-blue) 0%, var(--lagos-blue) 70%, var(--lagos-yellow) 70%, var(--lagos-yellow) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card {
+            border-left: 4px solid var(--lagos-blue);
+        }
+        
+        .admin-stat-card {
+            border-left: 4px solid var(--admin-purple);
+        }
+        
+        .marketplace-stat-card {
+            border-left: 4px solid var(--marketplace-teal);
+        }
+        
+        .alert-card {
+            border-left: 4px solid var(--accent-yellow);
+        }
+        
+        .quick-action-card {
+            background-color: rgba(0, 119, 192, 0.05);
+        }
+        
+        .progress-thin {
+            height: 6px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--lagos-blue);
+        }
+        
+        .lagos-lga-badge {
+            background-color: var(--lagos-yellow);
+            color: #333;
+        }
+        
+        .admin-nav {
+            background-color: var(--admin-purple);
+        }
+        
+        .admin-badge {
+            background-color: var(--admin-purple);
+            color: white;
+        }
+        
+        .admin-table th {
+            background-color: rgba(111, 66, 193, 0.1);
+        }
+        
+        .listing-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--marketplace-teal);
+        }
+        
+        .listing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        
+        .filter-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .crop-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .crop-maize { background-color: #ffc107; }
+        .crop-cassava { background-color: #fd7e14; }
+        .crop-soybean { background-color: #6f42c1; }
+        .crop-vegetables { background-color: #20c997; }
+        .crop-rice { background-color: #6c757d; }
+        .crop-yam { background-color: #dc3545; }
+        
+        .price-trend {
+            height: 40px;
+            width: 100%;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+        }
+        
+        .marketplace-map {
+            height: 300px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 400"><rect width="100%" height="100%" fill="%23e9ecef"/><path d="M200,100 Q400,50 600,150 Q700,200 600,250 Q500,300 400,250 Q300,200 200,250 Q100,300 200,100 Z" fill="%2320c997" fill-opacity="0.2" stroke="%2320c997" stroke-width="5"/><circle cx="300" cy="150" r="15" fill="%230077c0"/><circle cx="450" cy="200" r="15" fill="%230077c0"/><circle cx="350" cy="250" r="15" fill="%230077c0"/><circle cx="500" cy="180" r="15" fill="%230077c0"/><text x="300" y="140" text-anchor="middle" fill="%23333" font-weight="bold">Agege</text><text x="450" y="190" text-anchor="middle" fill="%23333" font-weight="bold">Alimosho</text><text x="350" y="240" text-anchor="middle" fill="%23333" font-weight="bold">Ikorodu</text><text x="500" y="170" text-anchor="middle" fill="%23333" font-weight="bold">Epe</text></svg>');
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header .btn {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            .status-badge {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header mb-4">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <i class="bi bi-tree-fill me-2"></i>eFarmerID
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Admin Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-farmers.html"><i class="bi bi-people me-1"></i> Farmers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-subsidies.html"><i class="bi bi-cash-stack me-1"></i> Subsidies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-marketplace.html"><i class="bi bi-shop me-1"></i> Marketplace</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-reports.html"><i class="bi bi-bar-chart me-1"></i> Reports</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Admin Navigation -->
+        <div class="container mt-2">
+            <div class="admin-nav rounded py-2 px-3">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <span class="text-white"><i class="bi bi-shield-check me-1"></i> Administrator Access: <strong>Marketplace Manager</strong></span>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-gear me-1"></i> Settings
+                            </button>
+                            <button class="btn btn-sm btn-light">
+                                <i class="bi bi-person-circle me-1"></i> My Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="bg-light py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2"><i class="bi bi-shop text-primary me-2"></i>Marketplace Management</h1>
+                    <p class="mb-0 text-muted">Manage agricultural marketplace listings, transactions, and pricing trends.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newListingModal">
+                            <i class="bi bi-plus-circle me-1"></i> New Listing
+                        </button>
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card dashboard-card marketplace-stat-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-subtitle text-muted">Active Listings</h6>
+                                <h3 class="card-title mb-0">427</h3>
+                            </div>
+                            <div class="bg-teal bg-opacity-10 p-2 rounded">
+                                <i class="bi bi-cart-check-fill text-teal fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress progress-thin">
+                                <div class="progress-bar bg-teal" role="progressbar" style="width: 65%"></div>
+                            </div>
+                            <small class="text-muted">+32 this week</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card dashboard-card marketplace-stat-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-subtitle text-muted">Transactions</h6>
+                                <h3 class="card-title mb-0">₦12.5M</h3>
+                            </div>
+                            <div class="bg-teal bg-opacity-10 p-2 rounded">
+                                <i class="bi bi-currency-exchange text-teal fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress progress-thin">
+                                <div class="progress-bar bg-teal" role="progressbar" style="width: 78%"></div>
+                            </div>
+                            <small class="text-muted">This month</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card dashboard-card marketplace-stat-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-subtitle text-muted">Avg. Price Change</h6>
+                                <h3 class="card-title mb-0">+5.2%</h3>
+                            </div>
+                            <div class="bg-teal bg-opacity-10 p-2 rounded">
+                                <i class="bi bi-graph-up-arrow text-teal fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress progress-thin">
+                                <div class="progress-bar bg-teal" role="progressbar" style="width: 52%"></div>
+                            </div>
+                            <small class="text-muted">Last 30 days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card dashboard-card marketplace-stat-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="card-subtitle text-muted">Pending Reviews</h6>
+                                <h3 class="card-title mb-0">28</h3>
+                            </div>
+                            <div class="bg-teal bg-opacity-10 p-2 rounded">
+                                <i class="bi bi-star-half text-teal fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="progress progress-thin">
+                                <div class="progress-bar bg-teal" role="progressbar" style="width: 28%"></div>
+                            </div>
+                            <small class="text-muted">Requires attention</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Filter and Search Section -->
+        <div class="filter-section">
+            <ul class="nav nav-pills mb-3" id="marketplaceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="listings-tab" data-bs-toggle="pill" data-bs-target="#listings" type="button">Listings</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="transactions-tab" data-bs-toggle="pill" data-bs-target="#transactions" type="button">Transactions</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pricing-tab" data-bs-toggle="pill" data-bs-target="#pricing" type="button">Pricing Trends</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="analytics-tab" data-bs-toggle="pill" data-bs-target="#analytics" type="button">Analytics</button>
+                </li>
+            </ul>
+            
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" placeholder="Search products, farmers, or listings">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>All Categories</option>
+                                <option>Cereals</option>
+                                <option>Roots & Tubers</option>
+                                <option>Vegetables</option>
+                                <option>Legumes</option>
+                                <option>Fruits</option>
+                                <option>Livestock</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>All LGAs</option>
+                                <option>Agege</option>
+                                <option>Alimosho</option>
+                                <option>Badagry</option>
+                                <option>Epe</option>
+                                <option>Ibeju-Lekki</option>
+                                <option>Ikorodu</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>Status</option>
+                                <option>Active</option>
+                                <option>Pending</option>
+                                <option>Sold</option>
+                                <option>Expired</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>Sort By</option>
+                                <option>Newest First</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Content -->
+        <div class="tab-content" id="marketplaceTabsContent">
+            <!-- Listings Tab -->
+            <div class="tab-pane fade show active" id="listings" role="tabpanel">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card dashboard-card listing-card h-100">
+                            <div class="status-badge">
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="crop-indicator crop-maize"></span>
+                                    <small class="text-muted">Cereals</small>
+                                </div>
+                                <h5 class="card-title">Premium Maize</h5>
+                                <p class="card-text">High-quality maize from Ikorodu farms. Well dried and sorted.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <span class="h4 mb-0">₦28,500</span>
+                                        <small class="text-muted d-block">per 100kg bag</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Available: 42 bags</small>
+                                        <small class="text-muted">Min. order: 5 bags</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        <small>Ikorodu, Lagos</small>
+                                    </div>
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                        <small class="text-muted ms-1">4.5</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted"><i class="bi bi-person me-1"></i> Ibrahim Musa</small>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-primary">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card dashboard-card listing-card h-100">
+                            <div class="status-badge">
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="crop-indicator crop-cassava"></span>
+                                    <small class="text-muted">Roots & Tubers</small>
+                                </div>
+                                <h5 class="card-title">Fresh Cassava Tubers</h5>
+                                <p class="card-text">Freshly harvested cassava from Epe farms. Sweet variety.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <span class="h4 mb-0">₦15,000</span>
+                                        <small class="text-muted d-block">per 100kg bag</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Available: 25 bags</small>
+                                        <small class="text-muted">Min. order: 3 bags</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        <small>Epe, Lagos</small>
+                                    </div>
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i>
+                                        <small class="text-muted ms-1">4.0</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted"><i class="bi bi-person me-1"></i> Adeola Johnson</small>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-primary">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card dashboard-card listing-card h-100">
+                            <div class="status-badge">
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="crop-indicator crop-vegetables"></span>
+                                    <small class="text-muted">Vegetables</small>
+                                </div>
+                                <h5 class="card-title">Organic Tomatoes</h5>
+                                <p class="card-text">Fresh organic tomatoes from Alimosho urban farms.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <span class="h4 mb-0">₦8,500</span>
+                                        <small class="text-muted d-block">per crate</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Available: 18 crates</small>
+                                        <small class="text-muted">Min. order: 2 crates</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        <small>Alimosho, Lagos</small>
+                                    </div>
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <small class="text-muted ms-1">4.8</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted"><i class="bi bi-person me-1"></i> Funke Adebayo</small>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-primary">Review</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid">
+                    <button class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle me-1"></i> Load More Listings
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Transactions Tab -->
+            <div class="tab-pane fade" id="transactions" role="tabpanel">
+                <div class="card dashboard-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Recent Transactions</h5>
+                            <div>
+                                <button class="btn btn-outline-primary btn-sm me-2">
+                                    <i class="bi bi-filter me-1"></i> Filter
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-download me-1"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Product</th>
+                                        <th>Buyer</th>
+                                        <th>Seller</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TXN-2023-10562</td>
+                                        <td>Maize (10 bags)</td>
+                                        <td>Lagos Foods Ltd.</td>
+                                        <td>Ibrahim Musa</td>
+                                        <td>₦285,000</td>
+                                        <td>Nov 15, 2023</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"><i class="bi bi-receipt"></i></button>
+                                                <button class="btn btn-outline-primary"><i class="bi bi-download"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>TXN-2023-10548</td>
+                                        <td>Cassava (5 bags)</td>
+                                        <td>Starchy Foods Inc.</td>
+                                        <td>Adeola Johnson</td>
+                                        <td>₦75,000</td>
+                                        <td>Nov 14, 2023</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"><i class="bi bi-receipt"></i></button>
+                                                <button class="btn btn-outline-primary"><i class="bi bi-download"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>TXN-2023-10531</td>
+                                        <td>Tomatoes (8 crates)</td>
+                                        <td>Eko Restaurant</td>
+                                        <td>Funke Adebayo</td>
+                                        <td>₦68,000</td>
+                                        <td>Nov 13, 2023</td>
+                                        <td><span class="badge bg-warning text-dark">Processing</span></td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"><i class="bi bi-receipt"></i></button>
+                                                <button class="btn btn-outline-primary"><i class="bi bi-download"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>TXN-2023-10517</td>
+                                        <td>Soybean (7 bags)</td>
+                                        <td>Protein Foods Ltd.</td>
+                                        <td>Chinedu Okoro</td>
+                                        <td>₦196,000</td>
+                                        <td>Nov 12, 2023</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"><i class="bi bi-receipt"></i></button>
+                                                <button class="btn btn-outline-primary"><i class="bi bi-download"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>TXN-2023-10495</td>
+                                        <td>Vegetables (15 crates)</td>
+                                        <td>Fresh Mart</td>
+                                        <td>Tunde Ogunleye</td>
+                                        <td>₦127,500</td>
+                                        <td>Nov 10, 2023</td>
+                                        <td><span class="badge bg-danger">Failed</span></td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"><i class="bi bi-receipt"></i></button>
+                                                <button class="btn btn-outline-primary"><i class="bi bi-download"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <nav aria-label="Transaction pagination">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing Trends Tab -->
+            <div class="tab-pane fade" id="pricing" role="tabpanel">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Market Pricing Trends</h5>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-outline-primary active">Last 7 Days</button>
+                                    <button type="button" class="btn btn-outline-primary">Last 30 Days</button>
+                                    <button type="button" class="btn btn-outline-primary">Last 90 Days</button>
+                                    <button type="button" class="btn btn-outline-primary">Year</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-primary">
+                                    <i class="bi bi-download me-1"></i> Export Data
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <img src="https://via.placeholder.com/800x400?text=Market+Price+Trend+Charts" alt="Market Price Trends" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card mb-3">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0">Top Gainers</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div>
+                                                <span class="crop-indicator crop-tomato"></span>
+                                                <span>Tomatoes</span>
+                                            </div>
+                                            <span class="text-success">+12.5%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div>
+                                                <span class="crop-indicator crop-maize"></span>
+                                                <span>Maize</span>
+                                            </div>
+                                            <span class="text-success">+8.3%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <span class="crop-indicator crop-vegetables"></span>
+                                                <span>Leafy Vegetables</span>
+                                            </div>
+                                            <span class="text-success">+6.7%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0">Top Decliners</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div>
+                                                <span class="crop-indicator crop-yam"></span>
+                                                <span>Yam</span>
+                                            </div>
+                                            <span class="text-danger">-5.2%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div>
+                                                <span class="crop-indicator crop-cassava"></span>
+                                                <span>Cassava</span>
+                                            </div>
+                                            <span class="text-danger">-3.8%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <span class="crop-indicator crop-rice"></span>
+                                                <span>Rice</span>
+                                            </div>
+                                            <span class="text-danger">-2.1%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analytics Tab -->
+            <div class="tab-pane fade" id="analytics" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card dashboard-card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Marketplace Analytics</h5>
+                                <img src="https://via.placeholder.com/800x400?text=Marketplace+Analytics+Dashboard" alt="Marketplace Analytics" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card dashboard-card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Top Selling Categories</h5>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Cereals</span>
+                                        <span>42%</span>
+                                    </div>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 42%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Vegetables</span>
+                                        <span>28%</span>
+                                    </div>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 28%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Roots & Tubers</span>
+                                        <span>18%</span>
+                                    </div>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 18%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Legumes</span>
+                                        <span>8%</span>
+                                    </div>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 8%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Others</span>
+                                        <span>4%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 4%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Market Distribution Map</h5>
+                                <div class="marketplace-map"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Top Buyers</h5>
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">Lagos Foods Ltd.</h6>
+                                                <small class="text-muted">₦2.4M spent</small>
+                                            </div>
+                                            <span class="badge bg-primary">125 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">Starchy Foods Inc.</h6>
+                                                <small class="text-muted">₦1.8M spent</small>
+                                            </div>
+                                            <span class="badge bg-primary">98 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">Eko Restaurant</h6>
+                                                <small class="text-muted">₦1.5M spent</small>
+                                            </div>
+                                            <span class="badge bg-primary">87 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">Protein Foods Ltd.</h6>
+                                                <small class="text-muted">₦1.2M spent</small>
+                                            </div>
+                                            <span class="badge bg-primary">76 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item border-0 px-0 py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">Fresh Mart</h6>
+                                                <small class="text-muted">₦950K spent</small>
+                                            </div>
+                                            <span class="badge bg-primary">64 orders</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5><i class="bi bi-tree-fill me-2 text-success"></i>eFarmerID Lagos</h5>
+                    <p class="small text-muted">Lagos State Digital Identity System for Farmers</p>
+                </div>
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-muted">Dashboard</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Farmers</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Subsidies</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted">Marketplace</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h6>Admin Support</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="bi bi-telephone me-2"></i>Admin Helpdesk: 0700ADMINLAGOS</li>
+                        <li><i class="bi bi-envelope me-2"></i>admin@lagosagric.gov.ng</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Lagos State Ministry of Agriculture</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>System Info</h6>
+                    <div class="small text-muted">
+                        <div>Version: 2.3.0</div>
+                        <div>Last Updated: Nov 10, 2023</div>
+                        <div>Server: Lagos Data Center</div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="badge bg-success">System Operational</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <p class="small text-muted mb-0">© 2023 Lagos State Ministry of Agriculture</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small text-muted mb-0">
+                        <a href="#" class="text-decoration-none text-muted">Privacy Policy</a> | 
+                        <a href="#" class="text-decoration-none text-muted">Terms of Service</a> |
+                        <a href="#" class="text-decoration-none text-muted">Admin Guide</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Tab functionality
+            const marketplaceTabs = document.querySelectorAll('[data-bs-toggle="pill"]');
+            marketplaceTabs.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', function (e) {
+                    console.log('Tab switched to:', e.target.id);
+                    // In a real application, this would load data for the selected tab
+                });
+            });
+            
+            // Filter functionality example
+            const filterSelects = document.querySelectorAll('select');
+            filterSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    console.log('Filtering by:', this.value);
+                    // In a real application, this would filter the marketplace data
+                });
+            });
+            
+            // Search functionality example
+            const searchButton = document.querySelector('.btn-primary');
+            const searchInput = document.querySelector('input[type="text"]');
+            
+            searchButton.addEventListener('click', function() {
+                console.log('Searching for:', searchInput.value);
+                // In a real application, this would search the marketplace data
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    console.log('Searching for:', searchInput.value);
+                    // In a real application, this would search the marketplace data
+                }
+            });
+            
+            // Listing card management button functionality
+            const manageButtons = document.querySelectorAll('.btn-outline-primary');
+            manageButtons.forEach(button => {
+                if (button.textContent.includes('Manage') || button.textContent.includes('Review')) {
+                    button.addEventListener('click', function() {
+                        const productTitle = this.closest('.card').querySelector('.card-title').textContent;
+                        console.log('Managing listing:', productTitle);
+                        // In a real application, this would open the listing management modal
+                    });
+                }
+            });
+            
+            // Time period buttons functionality
+            const periodButtons = document.querySelectorAll('.btn-outline-primary');
+            periodButtons.forEach(button => {
+                if (button.textContent.includes('Days') || button.textContent.includes('Year')) {
+                    button.addEventListener('click', function() {
+                        console.log('Time period selected:', this.textContent);
+                        // In a real application, this would update the charts and data
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
